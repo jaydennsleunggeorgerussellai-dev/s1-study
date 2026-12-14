@@ -84,7 +84,7 @@
     }
 
     .nav-container {
-      max-width: 1020px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0.8rem 1.25rem;
       display: flex;
@@ -107,16 +107,16 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.35rem 0.65rem;
+      padding: 0.35rem 0.6rem;
       border-radius: 8px;
       transition: background-color 0.2s, color 0.2s;
     }
@@ -449,6 +449,108 @@
       color: var(--text);
     }
 
+    /* Self-Notes & Infographic Upload Section */
+    .upload-zone {
+      border: 1.5px dashed var(--border);
+      background-color: var(--surface-alt);
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      transition: border-color 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-zone p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .upload-input {
+      display: none;
+    }
+
+    .uploaded-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .uploaded-card {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .uploaded-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .uploaded-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .uploaded-card-footer span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-small {
+      padding: 0.2rem 0.5rem;
+      font-size: 0.78rem;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 160px;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .notes-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .notes-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     /* Back to Top */
     .back-to-top {
       position: fixed;
@@ -502,7 +604,7 @@
 
     /* Print Styling */
     @media print {
-      header, .back-to-top, .progress-bar, .study-tip {
+      header, .back-to-top, .progress-bar, .study-tip, .upload-zone, .notes-actions, .btn-small {
         display: none !important;
       }
       body {
@@ -528,6 +630,7 @@
         <li><a href="#sec-232">2.3.2 角色功能</a></li>
         <li><a href="#sec-233">2.3.3 效益與危機</a></li>
         <li><a href="#sec-234">2.3.4 素養與法例</a></li>
+        <li><a href="#sec-self-notes">📝 補充筆記／圖表</a></li>
       </ul>
       <div class="controls">
         <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
@@ -953,6 +1056,36 @@
         </div>
       </div>
     </section>
+
+    <!-- Self-Notes & Infographics Upload Section -->
+    <section class="topic-card" id="sec-self-notes">
+      <div class="section-header">
+        <h2>📝 補充筆記／資訊圖表</h2>
+        <span class="page-tag">個人溫習區</span>
+      </div>
+
+      <h3>🖼️ 上載資訊圖表 (Infographics)</h3>
+      <div class="upload-zone">
+        <p>選擇本機圖片（PNG / JPG / WebP）以加入溫習圖表，系統會自動儲存在此瀏覽器。</p>
+        <label for="infographicInput" class="btn">＋ 選擇圖片上載</label>
+        <input type="file" id="infographicInput" class="upload-input" accept="image/*" multiple />
+      </div>
+      <div class="uploaded-gallery" id="uploadedGallery"></div>
+
+      <h3>✍️ 個人溫習筆記 (Self-Notes)</h3>
+      <textarea
+        id="selfNotesArea"
+        class="notes-textarea"
+        placeholder="在此輸入你的課堂補充、易錯題目或考試重點（會自動儲存在此瀏覽器）..."
+      ></textarea>
+      <div class="notes-actions">
+        <span class="notes-status" id="notesStatus">尚未修改</span>
+        <div class="controls">
+          <button class="btn" id="exportNotesBtn">⬇️ 匯出 .txt</button>
+          <button class="btn" id="clearNotesBtn">🗑️ 清空筆記</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
@@ -1004,6 +1137,106 @@
           term.classList.toggle("revealed");
         }
       });
+    });
+
+    // Self-Notes (Auto-save to localStorage + Export)
+    const selfNotesArea = document.getElementById("selfNotesArea");
+    const notesStatus = document.getElementById("notesStatus");
+    const exportNotesBtn = document.getElementById("exportNotesBtn");
+    const clearNotesBtn = document.getElementById("clearNotesBtn");
+    const NOTES_KEY = "media_literacy_self_notes_v1";
+
+    const savedNotes = localStorage.getItem(NOTES_KEY);
+    if (savedNotes) {
+      selfNotesArea.value = savedNotes;
+      notesStatus.textContent = "已載入上次儲存的筆記";
+    }
+
+    selfNotesArea.addEventListener("input", () => {
+      localStorage.setItem(NOTES_KEY, selfNotesArea.value);
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit" });
+      notesStatus.textContent = `已自動儲存 (${timeStr})`;
+    });
+
+    exportNotesBtn.addEventListener("click", () => {
+      const text = selfNotesArea.value.trim();
+      if (!text) {
+        alert("目前沒有筆記內容可匯出。");
+        return;
+      }
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "2.3_媒體與資訊素養_個人筆記.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    clearNotesBtn.addEventListener("click", () => {
+      if (confirm("確定要清空所有個人筆記嗎？")) {
+        selfNotesArea.value = "";
+        localStorage.removeItem(NOTES_KEY);
+        notesStatus.textContent = "已清空筆記";
+      }
+    });
+
+    // Infographic Upload & Local Gallery
+    const infographicInput = document.getElementById("infographicInput");
+    const uploadedGallery = document.getElementById("uploadedGallery");
+    const IMAGES_KEY = "media_literacy_infographics_v1";
+
+    let savedImages = [];
+    try {
+      savedImages = JSON.parse(localStorage.getItem(IMAGES_KEY)) || [];
+    } catch {
+      savedImages = [];
+    }
+
+    function renderGallery() {
+      uploadedGallery.innerHTML = "";
+      savedImages.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "uploaded-card";
+        card.innerHTML = `
+          <img src="${item.dataUrl}" alt="${item.name}" />
+          <div class="uploaded-card-footer">
+            <span title="${item.name}">${item.name}</span>
+            <button class="btn btn-small" data-index="${index}">刪除</button>
+          </div>
+        `;
+        uploadedGallery.appendChild(card);
+      });
+
+      uploadedGallery.querySelectorAll("button[data-index]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.target.getAttribute("data-index"));
+          savedImages.splice(idx, 1);
+          localStorage.setItem(IMAGES_KEY, JSON.stringify(savedImages));
+          renderGallery();
+        });
+      });
+    }
+
+    renderGallery();
+
+    infographicInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          savedImages.push({ name: file.name, dataUrl: reader.result });
+          try {
+            localStorage.setItem(IMAGES_KEY, JSON.stringify(savedImages));
+          } catch {
+            alert("圖片檔案過大，瀏覽器儲存空間不足，此次僅作即時預覽。");
+          }
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      infographicInput.value = "";
     });
 
     // Reading Progress Bar & Back-to-Top Button
