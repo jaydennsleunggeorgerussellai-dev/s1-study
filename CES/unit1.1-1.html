@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.1 認識自己、提升自尊和確立自信｜溫習筆記</title>
+  <script>
+    if (sessionStorage.getItem("ces_exam1_unlocked") !== "true") {
+      window.location.replace("CES-exam1_index.html");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f4;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #dfe3e8;
+      --primary: #4b5563;
+      --primary-soft: #e5e7eb;
+      --primary-text: #374151;
+      --accent-green: #4b6358;
+      --accent-red: #7f4f4f;
+      --accent-amber: #78674b;
+      --highlight-bg: #e5e7eb;
+      --highlight-text: #1f2933;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #242830;
+      --text: #e4e7eb;
+      --muted: #9aa5b1;
+      --border: #2f3540;
+      --primary: #9ca3af;
+      --primary-soft: #2b303a;
+      --primary-text: #d1d5db;
+      --accent-green: #8da89b;
+      --accent-red: #b58989;
+      --accent-amber: #b3a184;
+      --highlight-bg: #323842;
+      --highlight-text: #f3f4f6;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: #6b7280;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn.active {
+      background-color: #4b5563;
+      border-color: #4b5563;
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero Banner (Low-key Grey) */
+    .hero {
+      background: linear-gradient(135deg, #4b5563, #374151);
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #272c35, #1f232b);
+      border: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      line-height: 1.3;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      font-size: 0.94rem;
+      opacity: 0.88;
+      max-width: 680px;
+    }
+
+    /* Study Mode Tip */
+    .study-tip {
+      display: none;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.study-mode .study-tip {
+      display: block;
+    }
+
+    /* Section Cards */
+    section.topic-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      line-height: 1.35;
+    }
+
+    .page-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 1.65rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* Images */
+    .note-figure {
+      margin: 1.25rem 0;
+      text-align: center;
+    }
+
+    .note-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .note-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+    }
+
+    .table-thumb {
+      width: 64px;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Blockquote / Callout */
+    blockquote {
+      background-color: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0 1.35rem;
+      color: var(--text);
+    }
+
+    blockquote p + p {
+      margin-top: 0.4rem;
+    }
+
+    .note-callout {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0 1.4rem;
+      font-size: 0.94rem;
+    }
+
+    /* Key Terms (Subtle Highlight + Interactive Study Mode) */
+    .key-term {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.06rem 0.38rem;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    body.study-mode .key-term {
+      color: transparent;
+      background-color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.study-mode .key-term:hover {
+      opacity: 0.85;
+    }
+
+    body.study-mode .key-term.revealed {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background-color: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    td ul {
+      padding-left: 1.15rem;
+      margin: 0;
+    }
+
+    td ul li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Ability / Point List */
+    .ability-list {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .ability-item {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .ability-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    /* Case Study Box */
+    .case-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-green);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+      margin-top: 1.5rem;
+    }
+
+    .case-box h3 {
+      margin-top: 0;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background-color: #4b5563;
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      .hero {
+        padding: 1.5rem 1.3rem;
+      }
+      .nav-links {
+        width: 100%;
+        order: 3;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      header, .back-to-top, .progress-bar, .study-tip {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section.topic-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="CES-exam1_index.html" class="brand">← 返回目錄</a>
+      <ul class="nav-links">
+        <li><a href="#sec-infographics">🖼️ 資訊圖表</a></li>
+        <li><a href="#sec-11">1.1 自我概念</a></li>
+        <li><a href="#sec-12">1.2 自尊</a></li>
+        <li><a href="#sec-13">1.3 自信</a></li>
+      </ul>
+      <div class="controls">
+        <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
+        <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-badge">溫習筆記｜第 1.1 冊 重點 1</span>
+      <h1>認識自己、提升自尊和確立自信</h1>
+      <p>涵蓋自我概念的定義與構成、寶帕自尊五感理論、馬斯洛需求層次理論、自信的影響及提升自尊與自信的方法。</p>
+    </div>
+
+    <div class="study-tip">
+      💡 <strong>溫習模式已開啟：</strong>所有重點關鍵詞已遮蓋，點擊灰色色塊即可單獨顯示答案；再次點擊右上角「👁️ 顯示全部」可還原。
+    </div>
+
+    <!-- Infographics Gallery (from GitHub images/ folder) -->
+    <section class="topic-card" id="sec-infographics">
+      <div class="section-header">
+        <h2>🖼️ 資訊圖表 (Infographics)</h2>
+        <span class="page-tag">重點總覽</span>
+      </div>
+
+      <!-- 請把你的資訊圖表放進 GitHub 的 images/ 資料夾，並把下方檔名改成你的實際檔名 -->
+      <figure class="note-figure">
+        <img class="note-image" src="images/unit1.1-1_infographic.jpg" alt="第1.1冊重點1資訊圖表" loading="lazy" />
+        <figcaption>第1.1冊 重點1 資訊圖表</figcaption>
+      </figure>
+    </section>
+
+    <!-- 1.1 自我概念 -->
+    <section class="topic-card" id="sec-11">
+      <div class="section-header">
+        <h2>🧠 1.1 自我概念（Self-concept）</h2>
+        <span class="page-tag">TB p.3-7</span>
+      </div>
+
+      <h3>自我概念的定義 <span class="page-tag">TB p.3-4</span></h3>
+      <blockquote>
+        <p><strong>自我概念（self-concept）</strong>是個人對自己的 <span class="key-term">認知與看法</span>，包括 <span class="key-term">性格</span>、<span class="key-term">身體特徵</span>、<span class="key-term">能力</span>、<span class="key-term">價值觀</span> 及 <span class="key-term">社會角色（如子女、學生等）</span> 的<strong>認識</strong>。</p>
+      </blockquote>
+
+      <p>我們回答「我是個怎樣的人？」這問題的答案。它是主觀的，會隨著個人的社交圈子擴闊，以及經歷和知識累積而改變，亦會因為別人的評價和自我反思而重新塑造。</p>
+
+      <div class="note-callout">
+        <strong>P.S.：</strong>「<u><strong>稱職</strong></u>」的意思是 <u><strong>符合某個職位或角色的要求，能把該做的事做好</strong></u>。<br />
+        例如：「她是一位稱職的班長」就是說她把班長該做的事情做好了。
+      </div>
+
+      <h3>構成 <span class="page-tag">TB p.5</span></h3>
+      <p>自我概念由三個主要部分構成：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>圖示</th>
+              <th>構成要素</th>
+              <th>定義</th>
+              <th>形成方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img class="table-thumb" src="images/2295362cee4010866eedd9227cfc57f8b1ddae6e38cbb1f374970789d348d058.png" alt="真我" loading="lazy" /></td>
+              <td><strong>真我 (real self)</strong></td>
+              <td>個人對自身特質的 <span class="key-term">感受</span> 與 <span class="key-term">認知</span>，透過 <span class="key-term">生活經歷</span>、<span class="key-term">觀察</span> 及 <span class="key-term">反思</span> 形成。</td>
+              <td>個人經歷、反思</td>
+            </tr>
+            <tr>
+              <td><img class="table-thumb" src="images/0b73eec0bd4282d3dc709410542fe9003ccb31e52cba0fc9115539ca78cd16e2.png" alt="別人眼中的我" loading="lazy" /></td>
+              <td><strong>別人眼中的我 (self in the eyes of others)</strong></td>
+              <td>透過<strong>理解他人</strong>對自己的意見和態度，形成對自己的看法和評價。</td>
+              <td>社交互動、他人評價</td>
+            </tr>
+            <tr>
+              <td><img class="table-thumb" src="images/2327c152fb394846deeee3db32261d515c0f152416ab86c80fc75f52adb88f38.png" alt="理想我" loading="lazy" /></td>
+              <td><strong>理想我 (ideal self)</strong></td>
+              <td><strong>個人期望</strong>成為的樣子，受生活經歷、社會期望及崇敬人物影響。</td>
+              <td>社會期望、個人抱負</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-callout">
+        <p><strong>說明：</strong><span class="key-term">「真我」與「理想我」常存在差距，差距越大可能導致自我懷疑與負面情緒。</span></p>
+        <p>我們可以把「真我」想成 <u><strong>現在實際的自己</strong></u>，把「理想我」想成 <u><strong>希望成為的自己</strong></u>。兩者有差距很常見，因為理想通常是我們想努力的方向，但我們的能力、經驗和現況未必能立刻跟上。</p>
+        <p>如果差距很大，而且我們一直拿理想中的自己來批評現在的自己，就可能覺得「我怎麼還做不到？是不是我不夠好？」久了便容易自我懷疑、失望或焦慮。</p>
+        <p>例如，某同學的「理想我」是英文說得很流利，但「真我」是還不太敢開口。如果他把「還不流利」解讀成「我很差」，就容易沮喪；如果他把理想當作方向，訂出每天練習一點的目標，差距就能變成成長的動力。</p>
+        <p>所以，重點不是要完全沒有差距，而是要 <u><strong>接納現在的自己，同時用實際可行的步驟慢慢靠近理想</strong></u>。</p>
+      </div>
+
+      <h3>自我概念的重要性 <span class="page-tag">TB p.6</span></h3>
+      <p>青少年因生理、心理及人際關係的快速轉變，容易感到迷惘。建立 <span class="key-term">清晰</span> 而 <span class="key-term">準確</span> 的自我概念，有助青少年增加對自己的了解，包括 <span class="key-term">性格、能力、長短處</span>：</p>
+      <ul class="ability-list">
+        <li class="ability-item">
+          <strong>學業與事業發展</strong>
+          有助 <span class="key-term">發掘潛能</span>，<span class="key-term">發展所長</span>（長處），以及促進 <span class="key-term">自我反思</span> 及 <span class="key-term">改善自己的缺點</span>（改進）。
+        </li>
+        <li class="ability-item">
+          <strong>情緒管理</strong>
+          <span class="key-term">更懂得欣賞、認同自己</span>，接受／接納自我限制，減少產生 <span class="key-term">自卑</span> 與 <span class="key-term">負面情緒</span>。
+        </li>
+        <li class="ability-item">
+          <strong>人際關係</strong>
+          更能清晰地向別人表達自己的想法與好惡，促進 <span class="key-term">理解</span> 與 <span class="key-term">溝通</span>。
+        </li>
+      </ul>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/68908e329e252890a37592eeef6da6c98eb5204c2e8b0a4ad9b2444c1f3285d5.png" alt="自我概念的重要性圖示" loading="lazy" />
+      </figure>
+
+      <h3>建立正面自我概念的方法 <span class="page-tag">TB p.7</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方法</th>
+              <th>具體說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>發展個人強項</strong></td>
+              <td>辨識並發展個人強項，透過活動獲得他人認同，增強自我價值感。</td>
+            </tr>
+            <tr>
+              <td><strong>適當聽取意見</strong></td>
+              <td>理性分析他人意見，接受合理評論，忽略不合理評價。</td>
+            </tr>
+            <tr>
+              <td><strong>縮小真我與理想我差距</strong></td>
+              <td>調整理想我或自我增值，使兩者更加接近。</td>
+            </tr>
+            <tr>
+              <td><strong>接納不足</strong></td>
+              <td>辨識並接納弱點，從失敗吸取經驗並作改善。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/21de525d0f2e2c5ca96e2ea624fe14405e9f5c8596bf6e7a4277051867d9995e.png" alt="建立正面自我概念的方法圖示" loading="lazy" />
+      </figure>
+    </section>
+
+    <!-- 1.2 自尊 -->
+    <section class="topic-card" id="sec-12">
+      <div class="section-header">
+        <h2>🌟 1.2 自尊（Self-esteem）</h2>
+        <span class="page-tag">TB p.8-11</span>
+      </div>
+
+      <h3>自尊的定義 <span class="page-tag">TB p.8</span></h3>
+      <blockquote>
+        <p><strong>自尊（Self-esteem）</strong>是個人對自我價值的 <span class="key-term">觀感</span> 和 <span class="key-term">評價</span>，亦即個人對 <span class="key-term">自己欣賞</span>、<span class="key-term">接納</span> 和 <span class="key-term">肯定</span> 的程度。</p>
+        <p>自尊感越高，對自我概念的 <span class="key-term">正面認同越強</span>。</p>
+      </blockquote>
+
+      <h3>自尊的五大元素（寶帕的自尊五感理論 Five building blocks of self-esteem）<span class="page-tag">TB p.9</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>元素</th>
+              <th>定義與說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>安全感</strong></td>
+              <td>感受 <span class="key-term">被重視</span>、<span class="key-term">受保護</span>，能信任別人（或家人）並 <span class="key-term">理解規則</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>獨特感</strong></td>
+              <td>感受到自身獨特性並 <span class="key-term">接納個人特質</span>，為自己自豪。</td>
+            </tr>
+            <tr>
+              <td><strong>聯繫感</strong></td>
+              <td>感覺 <span class="key-term">被群體接納</span>、<span class="key-term">認同</span> 並 <span class="key-term">有歸屬感</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>能力感</strong></td>
+              <td>感覺 <span class="key-term">有能力完成任務</span>，了解 <span class="key-term">長處</span> 並 <span class="key-term">接納短處</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>方向感</strong></td>
+              <td>感覺 <span class="key-term">人生有意義</span>，<span class="key-term">有目標</span> 且能承擔決定的後果。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/72d68e18fa8d6596caf9ad34656845a200ee1a5e68fa73b49d36caf88b4cea9b.png" alt="自尊五感理論圖示" loading="lazy" />
+      </figure>
+
+      <h3>作習（一）</h3>
+      <figure class="note-figure">
+        <img class="note-image" src="images/6fffa9b16637a48cc804934b0063efa4fd696efb011c1918dad942c43a238013.png" alt="作習一" loading="lazy" />
+      </figure>
+
+      <h3>作習（二）</h3>
+      <figure class="note-figure">
+        <img class="note-image" src="images/1f04b0e0f77530512951d35e6b6f66182f1672cd55fc6f1120b69998992c4187.png" alt="作習二" loading="lazy" />
+      </figure>
+
+      <h3>影響自尊的因素 <span class="page-tag">TB p.10</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>具體因素</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>個人</strong></td>
+              <td>對自身身形、外貌及專長的滿意度。</td>
+            </tr>
+            <tr>
+              <td><strong>朋輩</strong></td>
+              <td>獲得同儕的接納與認同，有助建立自尊。</td>
+            </tr>
+            <tr>
+              <td><strong>家庭</strong></td>
+              <td>父母鼓勵管教、尊重子女意見，提供發展空間。</td>
+            </tr>
+            <tr>
+              <td><strong>社會</strong></td>
+              <td>文化觀念（如重男輕女）、媒體價值標準影響自尊形成。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/34a7418f1189773b9868253315e3aa4fa75d7f69686ad2c1a0321d6a45b6008c.png" alt="影響自尊的因素圖示" loading="lazy" />
+      </figure>
+
+      <h3>提升自尊的重要性 <span class="page-tag">TB p.11</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方面</th>
+              <th>具體影響</th>
+              <th>對青少年</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>促進心理健康</strong></td>
+              <td>減少產生負面情緒</td>
+              <td>
+                <ul>
+                  <li>自尊感較高的青少年較容易接受自己的缺點。</li>
+                  <li>提升抗逆能力，積極接納自己及他人批評。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>提升抗逆能力 (EA-AQ)</strong></td>
+              <td>勇於面對挑戰與逆境</td>
+              <td>
+                <ul>
+                  <li>自尊感較高的青少年懂得欣賞和肯定自己的價值；</li>
+                  <li>能勇於克服困難和挫折，接納他人的批評。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>有助實踐個人抱負</strong></td>
+              <td>自信自我能力，勇於追求潛能與理想。</td>
+              <td>
+                <ul>
+                  <li>自尊感較高的青少年會對自己的能力較有信心。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>需求層次理論（馬斯洛）<span class="page-tag">TB p.11</span></h3>
+      <p>人類需求分為五層，由低至高依序為：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>層次（由低至高）</th>
+              <th>內容說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 生理需求</strong></td>
+              <td>衣、食、住等基本生理需求。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 安全感需求</strong></td>
+              <td>醫療保障、工作保障等安全需求。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 愛與歸屬需求</strong></td>
+              <td>友誼、親情等人際關係需求。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 自尊需求</strong></td>
+              <td>對自身價值的肯定與尊重。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 自我實現需求</strong></td>
+              <td>達成個人潛能及理想的最高層次需求。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/c5f4c87444e949716642ccbcfdf6658afbf175ca830bbbd9fbd367a51fcba660.png" alt="馬斯洛需求層次理論圖示" loading="lazy" />
+      </figure>
+    </section>
+
+    <!-- 1.3 自信 -->
+    <section class="topic-card" id="sec-13">
+      <div class="section-header">
+        <h2>💪 1.3 自信（Self-confidence）</h2>
+        <span class="page-tag">TB p.12-14</span>
+      </div>
+
+      <h3>自信的定義 <span class="page-tag">TB p.12</span></h3>
+      <blockquote>
+        <p><strong>自信（Self-confidence）</strong>是對自己處事 <span class="key-term">能力的信任</span>，源於 <span class="key-term">正面的自我概念</span>。</p>
+        <p>自信高者肯定自身能力，自尊感亦高，認為自己是有價值的。</p>
+      </blockquote>
+
+      <h3>自信的重要性與影響 <span class="page-tag">TB p.12</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>自信狀態</th>
+              <th>影響</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>擁有自信</strong></td>
+              <td>
+                <ul>
+                  <li>肯定能力，勇於嘗試與把握機會。</li>
+                  <li>不過度在意他人評價。</li>
+                  <li>勇於面對失敗與批評，能客觀評估自我能力。</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>缺乏自信</strong></td>
+              <td>
+                <ul>
+                  <li>貶低自我，抗拒新事物，錯失成長機會。</li>
+                  <li>容易感覺被嘲笑或輕視，降低能力感。</li>
+                  <li>害怕失敗與批評，產生負面想法。</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-box">
+        <h3>📖 確立自信的實例分析：施同學的成長歷程 <span class="page-tag">TB p.13</span></h3>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>方法</th>
+                <th>具體行動</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>接納自我</strong></td>
+                <td>認為自己的英文水平不比同學差太多。</td>
+              </tr>
+              <tr>
+                <td><strong>改善缺點</strong></td>
+                <td>與同學及老師練習英語會話、主動參加英文活動、額外完成功課。</td>
+              </tr>
+              <tr>
+                <td><strong>建立良好人際關係</strong></td>
+                <td>透過參加英文活動認識朋友。</td>
+              </tr>
+              <tr>
+                <td><strong>訂立目標</strong></td>
+                <td>希望提升英文水平，增強自信。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>提升自尊與自信的方法 <span class="page-tag">TB p.14</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>方法</th>
+              <th>說明</th>
+              <th>圖像示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>接納自我</strong></td>
+              <td>接納身形與外貌，學習欣賞長處，避免與他人比較。</td>
+              <td>人物欣賞自己</td>
+            </tr>
+            <tr>
+              <td><strong>記錄成功經驗</strong></td>
+              <td>以文字記錄成功經驗，遇挫折時用以鼓勵自己。</td>
+              <td>手寫日記</td>
+            </tr>
+            <tr>
+              <td><strong>建立良好人際關係</strong></td>
+              <td>與親友、師長建立良好關係，遇困難時尋求傾訴與協助。</td>
+              <td>朋友擁抱</td>
+            </tr>
+            <tr>
+              <td><strong>豐富學識與能力</strong></td>
+              <td>持續學習與迎接挑戰，擴闊視野，激發優越感與成功感。</td>
+              <td>書本與學習</td>
+            </tr>
+            <tr>
+              <td><strong>建立正面思考模式</strong></td>
+              <td>從多角度正面思考，避免自我貶低，確立處事信心。</td>
+              <td>積極思考的插畫人物</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/56170fd436fcd0e3dc280b9feb978f9307f85990d370008e8d81f22cd8f4a0c8.png" alt="提升自尊與自信的方法圖示" loading="lazy" />
+      </figure>
+
+      <blockquote>
+        <p>自我概念的清晰與正面，能推動個人成長與社會適應，自尊與自信的提升則是其關鍵動力。</p>
+      </blockquote>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
+
+  <footer>
+    <p>第1.1冊 重點1｜認識自己、提升自尊和確立自信 溫習網頁</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    if (localStorage.getItem("notes-theme") === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️ 淺色";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("notes-theme", "light");
+        themeBtn.textContent = "🌙 深色";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("notes-theme", "dark");
+        themeBtn.textContent = "☀️ 淺色";
+      }
+    });
+
+    // Interactive Study Mode (Hide/Reveal Key Terms)
+    const studyModeBtn = document.getElementById("studyModeBtn");
+    const keyTerms = document.querySelectorAll(".key-term");
+
+    studyModeBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("study-mode");
+      studyModeBtn.classList.toggle("active", active);
+      studyModeBtn.textContent = active ? "👁️ 顯示全部" : "👀 遮蓋溫習";
+
+      if (!active) {
+        keyTerms.forEach(term => term.classList.remove("revealed"));
+      }
+    });
+
+    keyTerms.forEach(term => {
+      term.addEventListener("click", () => {
+        if (document.body.classList.contains("study-mode")) {
+          term.classList.toggle("revealed");
+        }
+      });
+    });
+
+    // Reading Progress Bar & Back-to-Top Button
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+
+      if (scrollTop > 300) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
