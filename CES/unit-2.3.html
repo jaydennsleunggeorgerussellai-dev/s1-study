@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.3 媒體與資訊素養的角色與挑戰｜溫習筆記</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --primary-text: #1e40af;
+      --accent-green: #16a34a;
+      --accent-green-soft: #dcfce7;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fee2e2;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fef3c7;
+      --highlight-bg: #fef08a;
+      --highlight-text: #854d0e;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-soft: #1e3a5f;
+      --primary-text: #bfdbfe;
+      --accent-green: #4ade80;
+      --accent-green-soft: #14532d;
+      --accent-red: #f87171;
+      --accent-red-soft: #7f1d1d;
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: #78350f;
+      --highlight-bg: #713f12;
+      --highlight-text: #fef08a;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #8b5cf6);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      line-height: 1.3;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      opacity: 0.92;
+      max-width: 680px;
+    }
+
+    /* Study Mode Tip */
+    .study-tip {
+      display: none;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.study-mode .study-tip {
+      display: block;
+    }
+
+    /* Section Cards */
+    section.topic-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.45rem;
+      line-height: 1.35;
+    }
+
+    .page-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin: 1.75rem 0 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Blockquote / Callout */
+    blockquote {
+      background-color: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0 1.4rem;
+      color: var(--text);
+    }
+
+    blockquote p + p {
+      margin-top: 0.4rem;
+    }
+
+    /* Key Terms (Interactive Study Mode) */
+    .key-term {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.08rem 0.4rem;
+      border-radius: 5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    body.study-mode .key-term {
+      color: transparent;
+      background-color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+
+    body.study-mode .key-term:hover {
+      opacity: 0.85;
+    }
+
+    body.study-mode .key-term.revealed {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background-color: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    td ul {
+      padding-left: 1.15rem;
+      margin: 0;
+    }
+
+    td ul li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Timeline / History Grid */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .timeline-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .timeline-box h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.6rem;
+      color: var(--primary);
+    }
+
+    .timeline-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .timeline-box li + li {
+      margin-top: 0.35rem;
+    }
+
+    /* Case Study & Law Boxes */
+    .case-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      margin-top: 1.5rem;
+    }
+
+    .case-box.danger {
+      border-left-color: var(--accent-red);
+    }
+
+    .case-box h3 {
+      margin-top: 0;
+    }
+
+    .badge-benefit {
+      color: var(--accent-green);
+    }
+
+    .badge-risk {
+      color: var(--accent-red);
+    }
+
+    /* Ability Bullet List */
+    .ability-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .ability-item {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+    }
+
+    .ability-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--primary);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      .hero {
+        padding: 1.6rem 1.35rem;
+      }
+      .nav-links {
+        width: 100%;
+        order: 3;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      header, .back-to-top, .progress-bar, .study-tip {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section.topic-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">📘 第1.1冊・重點2（2.3）</a>
+      <ul class="nav-links">
+        <li><a href="#sec-231">2.3.1 概述</a></li>
+        <li><a href="#sec-232">2.3.2 角色功能</a></li>
+        <li><a href="#sec-233">2.3.3 效益與危機</a></li>
+        <li><a href="#sec-234">2.3.4 素養與法例</a></li>
+      </ul>
+      <div class="controls">
+        <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
+        <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-badge">溫習筆記｜第 1.1 冊 重點 2</span>
+      <h1>2.3 媒體與資訊素養的角色與挑戰</h1>
+      <p>涵蓋傳統與新媒體比較、媒體角色與功能、資訊效益與危機、虛假資訊案例分析、六何思考法、正確價值觀及香港相關法例。</p>
+    </div>
+
+    <div class="study-tip">
+      💡 <strong>溫習模式已開啟：</strong>所有重點關鍵詞已遮蓋，點擊灰色色塊即可單獨顯示答案；再次點擊右上角「👀 顯示全部」可還原。
+    </div>
+
+    <!-- 2.3.1 -->
+    <section class="topic-card" id="sec-231">
+      <div class="section-header">
+        <h2>2.3.1 📰 媒體與資訊素養概述</h2>
+        <span class="page-tag">TB p.34-35</span>
+      </div>
+
+      <blockquote>
+        <p><strong>媒體</strong>指的是大眾傳播媒介，是人們和機構用以 <span class="key-term">傳播訊息</span> 的工具，與日常生活密不可分。</p>
+        <p>媒體可分為 <span class="key-term">傳統媒體</span> 與 <span class="key-term">新媒體</span> 兩大類。</p>
+      </blockquote>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>媒體類型</th>
+              <th>定義</th>
+              <th>傳播特性</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>傳統媒體</strong></td>
+              <td>互聯網出現前存在的媒體</td>
+              <td>
+                <ul>
+                  <li>訊息傳播 <span class="key-term">單向</span>，只有媒體組織是資訊製作者；</li>
+                  <li>速度慢，範圍窄。</li>
+                </ul>
+              </td>
+              <td><span class="key-term">報章、雜誌、電台、電視廣播</span></td>
+            </tr>
+            <tr>
+              <td><strong>新媒體</strong></td>
+              <td>網絡時代後出現的媒體</td>
+              <td>
+                <ul>
+                  <li>主要利用互聯網和電子通訊科技來 <span class="key-term">傳遞訊息</span>，內容多結合不同形式，例如文字和影像結合；</li>
+                  <li>訊息傳播具有 <span class="key-term">互動性</span>；</li>
+                  <li>媒體組織、團體、個人既是 <span class="key-term">資訊製作者 (互動)</span>，亦是資訊接收者；</li>
+                  <li>速度較快，範圍較廣。</li>
+                </ul>
+              </td>
+              <td><span class="key-term">通訊應用程式、社交媒體、電郵、影片分享平台</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📜 媒體的歷史發展</h3>
+      <div class="timeline-grid">
+        <div class="timeline-box">
+          <h4>互聯網出現之前</h4>
+          <ul>
+            <li>1600 年代起，利用印刷術印製報章。</li>
+            <li>1800 至 1900 年代，電話、電台、電視廣播相繼出現。</li>
+            <li>資訊流通主要為媒體組織單向發送，民眾為資訊接收者。</li>
+          </ul>
+        </div>
+        <div class="timeline-box">
+          <h4>互聯網出現之後</h4>
+          <ul>
+            <li>1990 年代中期起，電腦與互聯網普及，網絡時代開始。</li>
+            <li>2000 年代，智慧型手機普及，社交媒體迅速崛起。</li>
+            <li>媒體資訊傳播迅速且互動性強，民眾不僅接收，亦參與製作資訊。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3.2 -->
+    <section class="topic-card" id="sec-232">
+      <div class="section-header">
+        <h2>2.3.2 🌐 媒體在生活中的角色與功能</h2>
+        <span class="page-tag">TB p.36</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>角色</th>
+              <th>功能說明</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>教育大眾</strong></td>
+              <td>提供學習 <span class="key-term">大眾自學的工具</span>，促進自主學習</td>
+              <td>網絡搜尋器、影片分享平台</td>
+            </tr>
+            <tr>
+              <td><strong>提供娛樂</strong></td>
+              <td>提供 <span class="key-term">消閒娛樂內容</span></td>
+              <td>劇集、綜藝節目、音樂影片</td>
+            </tr>
+            <tr>
+              <td><strong>提供資訊</strong></td>
+              <td>傳遞 <span class="key-term">本地及全球時事</span>、<span class="key-term">天氣、政策</span> 等資訊</td>
+              <td>新聞報導、天氣預報</td>
+            </tr>
+            <tr>
+              <td><strong>促進溝通</strong></td>
+              <td><span class="key-term">突破時間與地域限制 (不受時間和地域所限)</span>，促進人際交流</td>
+              <td>視像電話、社交網絡</td>
+            </tr>
+            <tr>
+              <td><strong>改善生活</strong></td>
+              <td><span class="key-term">透過網站購物、繳交款項等</span>，便利生活服務；可足不出戶便滿足生活需要。</td>
+              <td>網上購物、繳費平台</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.3.3 -->
+    <section class="topic-card" id="sec-233">
+      <div class="section-header">
+        <h2>2.3.3 ⚠️ 媒體資訊的效益與危機</h2>
+        <span class="page-tag">TB p.37</span>
+      </div>
+
+      <blockquote>
+        <p>媒體資訊存有各種效益和危機，影響著我們對事情的看法、價值觀和行為。</p>
+      </blockquote>
+
+      <h3 class="badge-benefit">(a) 媒體資訊帶來的效益</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>效益類型</th>
+              <th>說明</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>提高辦事效率</strong></td>
+              <td>透過媒體資訊作 <span class="key-term">生活和工作安排</span>，<span class="key-term">提高生活和工作效率</span></td>
+              <td>即時交通資訊避開擠塞</td>
+            </tr>
+            <tr>
+              <td><strong>有助推廣宣傳</strong></td>
+              <td>政府及團體利用 <span class="key-term">媒體擴散資訊</span>，促進大眾了解和參與</td>
+              <td>政府宣傳短片</td>
+            </tr>
+            <tr>
+              <td><strong>減輕生活壓力</strong></td>
+              <td>透過娛樂內容放鬆身心</td>
+              <td>網上電影平台</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="badge-risk">(b) 媒體資訊帶來的危機</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>危機類型</th>
+              <th>說明與影響</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>資訊真假難分</strong></td>
+              <td>任何人都可成為資訊製作者 (AI)，<span class="key-term">缺乏嚴謹審查</span>，<span class="key-term">虛假訊息/資訊</span>（disinformation）充斥，易誤導民眾。</td>
+              <td>2019 冠狀病毒疫情期間虛假封城謠言</td>
+            </tr>
+            <tr>
+              <td><strong>資訊帶有偏見</strong></td>
+              <td>為達 <span class="key-term">特定目的</span>，故意 <span class="key-term">誇張失實</span>、以偏概全，灌輸不良價值觀。</td>
+              <td>瘦身、賺快錢、色情、暴力廣告</td>
+            </tr>
+            <tr>
+              <td><strong>煽惑性資訊</strong></td>
+              <td>利用媒體快速傳播特性，煽動他人作出不當行為，如 <span class="key-term">網絡欺凌</span>、社會分化、<span class="key-term">起底</span> 等。</td>
+              <td>網絡欺凌導致受害人負面情緒</td>
+            </tr>
+            <tr>
+              <td><strong>資訊來源不明</strong></td>
+              <td>網上資訊容易轉載，忽略 <span class="key-term">版權</span> 問題，<span class="key-term">令人容易忽略版權問題</span>，未經授權使用他人作品。</td>
+              <td><span class="key-term">未標明出處</span> 擅用圖片觸犯版權條例</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-box">
+        <h3>🕵️‍♂️ 探究活動 #8：虛假資訊案例分析 <span class="page-tag">TB p.40</span></h3>
+        <p style="margin-bottom: 0.75rem;">以網傳<strong>「吸入黑芝麻糊可治療白肺」</strong>的謠言為例：</p>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>問題</th>
+                <th>說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>虛假資訊影響（個人）</strong></td>
+                <td>可能導致患者錯誤治療，加重病情，甚至引發肺部併發症。</td>
+              </tr>
+              <tr>
+                <td><strong>虛假資訊影響（社會）</strong></td>
+                <td>引發民眾恐慌，瘋狂搶購，造成社會資源浪費與不必要的恐慌。</td>
+              </tr>
+              <tr>
+                <td><strong>網民缺乏理性分析例子</strong></td>
+                <td>未根據常識或專業知識判斷資訊真偽。</td>
+              </tr>
+              <tr>
+                <td><strong>網民不理性行為例子</strong></td>
+                <td>無根據瘋狂搶購黑芝麻。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.3.4 -->
+    <section class="topic-card" id="sec-234">
+      <div class="section-header">
+        <h2>2.3.4 🧠 媒體和資訊素養的意義與培養</h2>
+        <span class="page-tag">TB p.42-46</span>
+      </div>
+
+      <blockquote>
+        <p><strong>媒體和資訊素養</strong>指有效且符合道德地使用資訊的能力與態度，包含分析、運用及創造媒體資訊的能力。</p>
+      </blockquote>
+
+      <h3>(a) 恰當處理媒體資訊的關鍵能力 <span class="page-tag">TB p.42</span></h3>
+      <ul class="ability-list">
+        <li class="ability-item">
+          <strong>1. 審慎、理性地檢視資訊</strong>
+          利用「六何思考法」或事實查核網站分析資訊的真確性、可信度、適切性以及資訊製作者的動機和立場。
+        </li>
+        <li class="ability-item">
+          <strong>2. 選擇具公信力的媒體渠道</strong>
+          政府部門、官方媒體或具公信力的媒體發布的資訊較可靠。
+        </li>
+        <li class="ability-item">
+          <strong>3. 保持理性思考</strong>
+          分辨事實與意見，避免被煽動性資訊影響情緒，導致錯誤判斷或不當行為，如網絡欺凌、仇視他人、盲目搶購等。
+        </li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>六何思考法 (5W1H)</th>
+              <th>問題內容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>誰人 (Who)</strong></td>
+              <td>資訊發布者是誰？</td>
+            </tr>
+            <tr>
+              <td><strong>甚麼 (What)</strong></td>
+              <td>資訊內容及價值觀為何？是否有偏見或誤導？</td>
+            </tr>
+            <tr>
+              <td><strong>何地 (Where)</strong></td>
+              <td>資訊來源地點及其可信度如何？</td>
+            </tr>
+            <tr>
+              <td><strong>何時 (When)</strong></td>
+              <td>資訊發布的時間點為何？</td>
+            </tr>
+            <tr>
+              <td><strong>為何 (Why)</strong></td>
+              <td>發布目的與原因是什麼？</td>
+            </tr>
+            <tr>
+              <td><strong>如何 (How)</strong></td>
+              <td>資訊呈現方式，是否經過修改或篩選？</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>(b) 💻 恰當使用 <span class="key-term">媒體</span> 與 <span class="key-term">資訊科技</span> 的價值觀與態度 <span class="page-tag">TB p.46</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>價值觀／態度</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>守法</strong></td>
+              <td>在媒體上作出的 <span class="key-term">言行</span> 都受到香港現行法例所監管；遵守香港現行法律，避免利用媒體進行詐騙、盜竊等不法行為。</td>
+            </tr>
+            <tr>
+              <td><strong>謹慎</strong></td>
+              <td><span class="key-term">避免進入可疑網站</span>、<span class="key-term">不開啟可疑郵件</span>、<span class="key-term">定期更換密碼</span>，保護個人私隱，防止網絡騙案。</td>
+            </tr>
+            <tr>
+              <td><strong>有同理心</strong></td>
+              <td>發言和互動時顧及他人感受，避免傷害他人。</td>
+            </tr>
+            <tr>
+              <td><strong>尊重他人</strong></td>
+              <td><span class="key-term">徵得同意後使用、收集、分享</span> 他人資料或作品，尊重言論自由，促進理性討論。</td>
+            </tr>
+            <tr>
+              <td><strong>責任感</strong></td>
+              <td>即使互聯網匿名，仍需為 <span class="key-term">發布的資訊</span> 和 <span class="key-term">言論負責</span>，評估資訊內容再分享。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>⚖️ 使用媒體與資訊科技中的法律規範 <span class="page-tag">TB p.45</span></h3>
+      <p style="margin-bottom: 0.75rem;">香港現行法律多適用於網絡空間，包括：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>法例名稱</th>
+              <th>內容簡述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>《刑事罪行條例》第161條</strong></td>
+              <td><span class="key-term">防止有犯罪或不誠實意圖取用電腦</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>《個人資料（私隱）條例》</strong></td>
+              <td>未經同意 <span class="key-term">收集、分發、轉移個人資料</span> 屬違法。</td>
+            </tr>
+            <tr>
+              <td><strong>《版權條例》</strong></td>
+              <td>未經版權持有人同意 <span class="key-term">分享受版權保護</span> 的資料屬違法。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-box danger">
+        <h3>🛑 不當使用媒體與資訊科技案例分析</h3>
+        <p style="margin-bottom: 0.75rem;">以<strong>某網民公開餐廳老闆個人資料並號召杯葛</strong>為例：</p>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>問題</th>
+                <th>說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>為什麼行為不恰當</strong></td>
+                <td>公開他人個人資料涉及侵犯私隱，可能觸犯法律，且帶來人身安全風險。</td>
+              </tr>
+              <tr>
+                <td><strong>價值觀或態度錯誤</strong></td>
+                <td>以情緒發洩為出發點，未經理性判斷和尊重他人權益。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
+
+  <footer>
+    <p>第1.1冊 重點2｜2.3 媒體與資訊素養的角色與挑戰 溫習網頁</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    if (localStorage.getItem("notes-theme") === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️ 淺色";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("notes-theme", "light");
+        themeBtn.textContent = "🌙 深色";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("notes-theme", "dark");
+        themeBtn.textContent = "☀️ 淺色";
+      }
+    });
+
+    // Interactive Study Mode (Hide/Reveal Key Terms)
+    const studyModeBtn = document.getElementById("studyModeBtn");
+    const keyTerms = document.querySelectorAll(".key-term");
+
+    studyModeBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("study-mode");
+      studyModeBtn.classList.toggle("active", active);
+      studyModeBtn.textContent = active ? "👁️ 顯示全部" : "👀 遮蓋溫習";
+
+      if (!active) {
+        keyTerms.forEach(term => term.classList.remove("revealed"));
+      }
+    });
+
+    keyTerms.forEach(term => {
+      term.addEventListener("click", () => {
+        if (document.body.classList.contains("study-mode")) {
+          term.classList.toggle("revealed");
+        }
+      });
+    });
+
+    // Reading Progress Bar & Back-to-Top Button
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+
+      if (scrollTop > 300) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
