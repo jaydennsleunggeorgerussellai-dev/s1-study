@@ -15,6 +15,7 @@
       --primary: #4b5563;
       --primary-soft: #e5e7eb;
       --primary-text: #374151;
+      --danger: #991b1b;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       --shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.08);
       --radius: 12px;
@@ -30,6 +31,7 @@
       --primary: #9ca3af;
       --primary-soft: #2b303a;
       --primary-text: #d1d5db;
+      --danger: #f87171;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
       --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
@@ -49,6 +51,99 @@
       display: flex;
       flex-direction: column;
       transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Password Lock Screen */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-hover);
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .lock-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .lock-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 0.8rem;
+      text-align: center;
+    }
+
+    .lock-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .lock-submit {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #4b5563;
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s;
+    }
+
+    .lock-submit:hover {
+      background-color: #374151;
+    }
+
+    .lock-error {
+      color: var(--danger);
+      font-size: 0.84rem;
+      margin-top: 0.65rem;
+      min-height: 1.2em;
+    }
+
+    /* Hide page content until unlocked */
+    body.locked header,
+    body.locked main,
+    body.locked footer {
+      display: none;
+    }
+
+    body:not(.locked) #lockScreen {
+      display: none;
     }
 
     /* Header */
@@ -75,6 +170,12 @@
       font-size: 1.05rem;
       color: var(--text);
       text-decoration: none;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .btn {
@@ -182,10 +283,6 @@
       background-color: var(--surface-alt);
     }
 
-    .topic-btn:active {
-      transform: translateY(0);
-    }
-
     .topic-info {
       display: flex;
       flex-direction: column;
@@ -240,12 +337,34 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+  <!-- Password Lock Overlay -->
+  <div id="lockScreen">
+    <form class="lock-card" id="lockForm">
+      <div class="lock-icon">🔒</div>
+      <h2>CES 溫習筆記</h2>
+      <p>請輸入密碼以瀏覽目錄及內容</p>
+      <input
+        type="password"
+        id="passwordInput"
+        class="lock-input"
+        placeholder="輸入密碼"
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="lock-submit">解鎖</button>
+      <div class="lock-error" id="lockError"></div>
+    </form>
+  </div>
 
   <header>
     <div class="nav-container">
       <a href="#" class="brand">📘 CES 考試一｜溫習目錄</a>
-      <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      <div class="controls">
+        <button class="btn" id="lockBtn" title="重新鎖定頁面">🔒 鎖定</button>
+        <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      </div>
     </div>
   </header>
 
@@ -259,8 +378,7 @@
     <!-- 第 1.1 冊 -->
     <div class="group-title">第 1.1 冊</div>
     <div class="topic-grid">
-      <!-- 請把 href 改成你 GitHub 上對應的實際 HTML 檔名 -->
-      <a class="topic-btn" href="第1.1冊-重點1_自我概念、提升自尊和確立自信.html">
+      <a class="topic-btn" href="unit1.1-1_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.1冊・重點1</span>
           <span class="topic-title">自我概念、提升自尊和確立自信</span>
@@ -268,7 +386,7 @@
         <span class="topic-arrow">→</span>
       </a>
 
-      <a class="topic-btn" href="第1.1冊-重點2_2.2_情緒管理.html">
+      <a class="topic-btn" href="unit1.1-2.2_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.1冊・重點2（2.2）</span>
           <span class="topic-title">情緒管理</span>
@@ -276,7 +394,7 @@
         <span class="topic-arrow">→</span>
       </a>
 
-      <a class="topic-btn" href="第1.1冊-重點2_2.3_時間管理.html">
+      <a class="topic-btn" href="unit1.1-2.3_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.1冊・重點2（2.3）</span>
           <span class="topic-title">時間管理</span>
@@ -284,7 +402,7 @@
         <span class="topic-arrow">→</span>
       </a>
 
-      <a class="topic-btn" href="第1.1冊-重點2_2.4_媒體和資訊素養.html">
+      <a class="topic-btn" href="unit1.1-2.4_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.1冊・重點2（2.4）</span>
           <span class="topic-title">媒體和資訊素養</span>
@@ -292,7 +410,7 @@
         <span class="topic-arrow">→</span>
       </a>
 
-      <a class="topic-btn" href="第1.1冊-重點2_2.5_生涯規劃.html">
+      <a class="topic-btn" href="unit1.1-2.5_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.1冊・重點2（2.5）</span>
           <span class="topic-title">生涯規劃</span>
@@ -304,7 +422,7 @@
     <!-- 第 1.2 冊 -->
     <div class="group-title">第 1.2 冊</div>
     <div class="topic-grid">
-      <a class="topic-btn" href="第1.2冊-重點1_家庭.html">
+      <a class="topic-btn" href="unit1.2-1_index.html">
         <div class="topic-info">
           <span class="topic-tag">第1.2冊・重點1</span>
           <span class="topic-title">家庭</span>
@@ -319,7 +437,49 @@
   </footer>
 
   <script>
-    // Dark / Light Theme Toggle (Synced with sub-pages via localStorage)
+    // ====== Password Configuration ======
+    const PASSCODE = "ces2026"; // <-- 在這裡修改你的密碼
+    const AUTH_KEY = "ces_exam1_unlocked";
+
+    const lockForm = document.getElementById("lockForm");
+    const passwordInput = document.getElementById("passwordInput");
+    const lockError = document.getElementById("lockError");
+    const lockBtn = document.getElementById("lockBtn");
+
+    function unlockPage() {
+      document.body.classList.remove("locked");
+      sessionStorage.setItem(AUTH_KEY, "true");
+    }
+
+    function lockPage() {
+      sessionStorage.removeItem(AUTH_KEY);
+      document.body.classList.add("locked");
+      passwordInput.value = "";
+      lockError.textContent = "";
+      passwordInput.focus();
+    }
+
+    // Check if already unlocked in this browser session
+    if (sessionStorage.getItem(AUTH_KEY) === "true") {
+      unlockPage();
+    } else {
+      passwordInput.focus();
+    }
+
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (passwordInput.value === PASSCODE) {
+        unlockPage();
+      } else {
+        lockError.textContent = "密碼錯誤，請重試。";
+        passwordInput.value = "";
+        passwordInput.focus();
+      }
+    });
+
+    lockBtn.addEventListener("click", lockPage);
+
+    // ====== Dark / Light Theme Toggle ======
     const themeBtn = document.getElementById("themeBtn");
     const root = document.documentElement;
 
