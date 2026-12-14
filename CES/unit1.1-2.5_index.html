@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.5 生涯規劃｜溫習筆記</title>
+  <script>
+    if (sessionStorage.getItem("ces_exam1_unlocked") !== "true") {
+      window.location.replace("CES-exam1_index.html");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f4;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #dfe3e8;
+      --primary: #4b5563;
+      --primary-soft: #e5e7eb;
+      --primary-text: #374151;
+      --accent-green: #4b6358;
+      --accent-red: #7f4f4f;
+      --accent-amber: #78674b;
+      --highlight-bg: #e5e7eb;
+      --highlight-text: #1f2933;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #242830;
+      --text: #e4e7eb;
+      --muted: #9aa5b1;
+      --border: #2f3540;
+      --primary: #9ca3af;
+      --primary-soft: #2b303a;
+      --primary-text: #d1d5db;
+      --accent-green: #8da89b;
+      --accent-red: #b58989;
+      --accent-amber: #b3a184;
+      --highlight-bg: #323842;
+      --highlight-text: #f3f4f6;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: #6b7280;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn.active {
+      background-color: #4b5563;
+      border-color: #4b5563;
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero Banner (Low-key Grey) */
+    .hero {
+      background: linear-gradient(135deg, #4b5563, #374151);
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #272c35, #1f232b);
+      border: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      line-height: 1.3;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      font-size: 0.94rem;
+      opacity: 0.88;
+      max-width: 680px;
+    }
+
+    /* Study Mode Tip */
+    .study-tip {
+      display: none;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.study-mode .study-tip {
+      display: block;
+    }
+
+    /* Section Cards */
+    section.topic-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      line-height: 1.35;
+    }
+
+    .page-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 1.65rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* Images */
+    .note-figure {
+      margin: 1.25rem 0;
+      text-align: center;
+    }
+
+    .note-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .note-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+    }
+
+    /* Blockquote / Callout */
+    blockquote {
+      background-color: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0 1.35rem;
+      color: var(--text);
+    }
+
+    blockquote p + p {
+      margin-top: 0.4rem;
+    }
+
+    .case-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-green);
+      border-radius: 8px;
+      padding: 1.15rem 1.3rem;
+      margin: 1.25rem 0;
+    }
+
+    .case-box h3 {
+      margin-top: 0;
+    }
+
+    /* Key Terms (Subtle Highlight + Interactive Study Mode) */
+    .key-term {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.06rem 0.38rem;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    body.study-mode .key-term {
+      color: transparent;
+      background-color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.study-mode .key-term:hover {
+      opacity: 0.85;
+    }
+
+    body.study-mode .key-term.revealed {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background-color: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* Lists */
+    .ability-list {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .ability-item {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .ability-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    .clean-list {
+      padding-left: 1.25rem;
+      margin: 0.6rem 0 1.1rem;
+    }
+
+    .clean-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background-color: #4b5563;
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      .hero {
+        padding: 1.5rem 1.3rem;
+      }
+      .nav-links {
+        width: 100%;
+        order: 3;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      header, .back-to-top, .progress-bar, .study-tip {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section.topic-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="CES-exam1_index.html" class="brand">← 返回目錄</a>
+      <ul class="nav-links">
+        <li><a href="#sec-infographics">🖼️ 資訊圖表</a></li>
+        <li><a href="#sec-flow">意義與流程</a></li>
+        <li><a href="#sec-self">認識自己</a></li>
+        <li><a href="#sec-smart">SMART 原則</a></li>
+        <li><a href="#sec-trends">趨勢與升學</a></li>
+        <li><a href="#sec-practice">應變與實踐</a></li>
+      </ul>
+      <div class="controls">
+        <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
+        <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-badge">溫習筆記｜第 1.1 冊 重點 2（2.5）</span>
+      <h1>生涯規劃 – 目標設定與實踐技巧</h1>
+      <p>涵蓋生涯規劃流程、認識自我特質、SMART 目標設定原則、就業趨勢與升學途徑、應變策略及圓形圖分析技巧。</p>
+    </div>
+
+    <div class="study-tip">
+      💡 <strong>溫習模式已開啟：</strong>所有重點關鍵詞已遮蓋，點擊灰色色塊即可單獨顯示答案；再次點擊右上角「👁️ 顯示全部」可還原。
+    </div>
+
+    <!-- Infographics Gallery -->
+    <section class="topic-card" id="sec-infographics">
+      <div class="section-header">
+        <h2>🖼️ 資訊圖表 (Infographics)</h2>
+        <span class="page-tag">重點總覽</span>
+      </div>
+
+      <!-- 請把你的資訊圖表放進 GitHub 的 images/ 資料夾，並把下方檔名改成你的實際檔名 -->
+      <figure class="note-figure">
+        <img class="note-image" src="images/unit1.1-2.5.jpg" alt="生涯規劃資訊圖表" loading="lazy" />
+        <figcaption>生涯規劃 重點資訊圖表</figcaption>
+      </figure>
+    </section>
+
+    <!-- 1. 意義與流程 -->
+    <section class="topic-card" id="sec-flow">
+      <div class="section-header">
+        <h2>🧭 生涯規劃的意義與流程</h2>
+        <span class="page-tag">六大步驟</span>
+      </div>
+
+      <blockquote>
+        <p><strong>生涯規劃</strong>是 <span class="key-term">持續且終身</span> 的過程，幫助個人整合人生中重要範疇（如升學、就業），以達成不同階段的目標。</p>
+      </blockquote>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>流程階段</th>
+              <th>內容說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 認識自己</strong></td>
+              <td>了解個人 <span class="key-term">性格、興趣、能力與價值觀</span>，為選擇奠定基礎。</td>
+            </tr>
+            <tr>
+              <td><strong>2. 了解就業前景與升學機會</strong></td>
+              <td>掌握外在環境的機遇與挑戰，認識 <span class="key-term">行業趨勢與相關教育途徑</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 作出選擇及訂立目標和計劃</strong></td>
+              <td>根據個人特質和環境資訊，制定合適的 <span class="key-term">短期與長期目標</span>。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 實踐計劃</strong></td>
+              <td>積極執行已訂立的行動計劃。</td>
+            </tr>
+            <tr>
+              <td><strong>5. 反思和檢討</strong></td>
+              <td>定期回顧目標達成情況與計劃執行成效。</td>
+            </tr>
+            <tr>
+              <td><strong>6. 調整</strong></td>
+              <td>根據反思結果與環境變化，<span class="key-term">靈活調整</span> 目標和計劃。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. 認識自己 -->
+    <section class="topic-card" id="sec-self">
+      <div class="section-header">
+        <h2>🔍 認識自己：生涯規劃的基石</h2>
+        <span class="page-tag">人物案例</span>
+      </div>
+
+      <p>個人性格、能力、興趣及價值觀直接影響升學與就業決定。透過深入認識自己，能找出最適合自己的發展路線。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>人物</th>
+              <th>性格特質</th>
+              <th>興趣與能力</th>
+              <th>生涯志向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>曉琳</strong></td>
+              <td>直覺型，不喜墨守成規</td>
+              <td>閱讀、寫作、攝影</td>
+              <td>希望工作有自由度</td>
+            </tr>
+            <tr>
+              <td><strong>允行</strong></td>
+              <td>富同理心、負責任</td>
+              <td>群體活動、語文成績較好</td>
+              <td>希望從事幫助他人的工作</td>
+            </tr>
+            <tr>
+              <td><strong>寶兒</strong></td>
+              <td>謹慎、好奇心強、喜歡獨處</td>
+              <td>數學科成績優秀、探索事物</td>
+              <td>希望從事研究與分析工作</td>
+            </tr>
+            <tr>
+              <td><strong>俊傑</strong></td>
+              <td>善於演講、決策、策劃與領導</td>
+              <td>辯論、學生會經驗</td>
+              <td>希望創業</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-box">
+        <h3>📖 案例說明</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><strong>曉琳</strong>：參與辯論學會培養觀點建立能力，符合其喜歡自由和創意的性格。</li>
+          <li><strong>允行</strong>：參加公益少年團，培養同理心和責任感，對從事社會服務有幫助。</li>
+          <li><strong>寶兒</strong>：透過科學學會和機械人比賽提升理論及設計能力，契合研究工作需求。</li>
+          <li><strong>俊傑</strong>：參與學生會和辯論學會，鍛鍊領導與決策能力，為創業打基礎。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. SMART 原則 -->
+    <section class="topic-card" id="sec-smart">
+      <div class="section-header">
+        <h2>🎯 訂立人生目標：採用 SMART 原則</h2>
+        <span class="page-tag">五大條件</span>
+      </div>
+
+      <p>設定目標應符合以下五大條件（<strong>SMART 原則</strong>）：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>字母</th>
+              <th>含義</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>S</strong></td>
+              <td><span class="key-term">明確的 (Specific)</span></td>
+              <td>具體說明想達成的目標</td>
+            </tr>
+            <tr>
+              <td><strong>M</strong></td>
+              <td><span class="key-term">可量度的 (Measurable)</span></td>
+              <td>可用數字或標準評估目標進度</td>
+            </tr>
+            <tr>
+              <td><strong>A</strong></td>
+              <td><span class="key-term">可達到的 (Achievable)</span></td>
+              <td>目標在個人能力範圍內可完成</td>
+            </tr>
+            <tr>
+              <td><strong>R</strong></td>
+              <td><span class="key-term">相關的 (Relevant)</span></td>
+              <td>目標與個人志向或需求密切相關</td>
+            </tr>
+            <tr>
+              <td><strong>T</strong></td>
+              <td><span class="key-term">有時限的 (Time-limited)</span></td>
+              <td>設定明確的完成期限</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="case-box">
+        <h3>💡 範例拆解</h3>
+        <p style="margin-bottom: 0.6rem;"><strong>「我想提升英文閱讀能力，因此每星期學習五個英文生字。」</strong></p>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li><strong>明確 (S)</strong>：提升英文閱讀能力</li>
+          <li><strong>可量度 (M)</strong>：每週五個生字</li>
+          <li><strong>可達到 (A)</strong>：根據自身程度設定合理數量</li>
+          <li><strong>相關 (R)</strong>：與閱讀能力提升直接相關</li>
+          <li><strong>有時限 (T)</strong>：每週定期完成</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. 就業趨勢與升學機會 -->
+    <section class="topic-card" id="sec-trends">
+      <div class="section-header">
+        <h2>📈 了解就業趨勢與升學機會</h2>
+        <span class="page-tag">趨勢・技能・升學</span>
+      </div>
+
+      <h3>就業趨勢</h3>
+      <p>資訊科技快速發展改變了工作種類、要求及模式，帶來多項影響：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>產業類別</th>
+              <th>特點與趨勢</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>資訊科技與資訊服務業</strong></td>
+              <td>持續擴張，需掌握新技術與數碼技能</td>
+            </tr>
+            <tr>
+              <td><strong>創新及科技產業</strong></td>
+              <td>強調研發與創新，重視跨領域能力</td>
+            </tr>
+            <tr>
+              <td><strong>文化及創意產業</strong></td>
+              <td>注重創意和品牌建立，結合數字媒體</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote>
+        <p>此外，彈性就業模式如 <span class="key-term">自由工作者</span> 和 <span class="key-term">斜槓族</span> 愈受歡迎，工作不再侷限於傳統全職，強調自主與多元發展。</p>
+      </blockquote>
+
+      <h3>職業技能與可轉移技能</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>技能類別</th>
+              <th>定義與說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>職業技能</strong></td>
+              <td><span class="key-term">特定職業所需的專門技能</span></td>
+            </tr>
+            <tr>
+              <td><strong>可轉移技能</strong></td>
+              <td><span class="key-term">適用於多種職業範疇</span>，如溝通、團隊合作、問題解決等</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>學習可轉移技能能提升適應能力，應對不斷變化的就業環境。</p>
+
+      <h3>升學途徑</h3>
+      <p>香港升學路徑多元，選擇不同路徑帶來不同機會與限制，須根據個人志向與能力做規劃：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>教育階段</th>
+              <th>主要路徑及資歷</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>初中教育 (中一至中三)</strong></td>
+              <td>基礎學習，為高中階段做準備</td>
+            </tr>
+            <tr>
+              <td><strong>高中教育 (中四至中六)</strong></td>
+              <td>香港中學文憑考試，選科影響未來升學與就業</td>
+            </tr>
+            <tr>
+              <td><strong>專上教育</strong></td>
+              <td>大學學士學位、副學士、高級文憑、銜接學位等</td>
+            </tr>
+            <tr>
+              <td><strong>持續進修及終身學習</strong></td>
+              <td>職業專才教育、應用文憑課程等，強化專業技能及知識</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 應變策略、探究與實務建議 -->
+    <section class="topic-card" id="sec-practice">
+      <div class="section-header">
+        <h2>🛠️ 應變策略、探究活動與實務建議</h2>
+        <span class="page-tag">實踐與技巧</span>
+      </div>
+
+      <h3>生涯規劃的應變策略</h3>
+      <p>面對人生與環境的變數，我們需預先制訂應變方案：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>外在因素</th>
+              <th>應對方法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>父母期望與個人志向不同</strong></td>
+              <td>與父母溝通，尋求 <span class="key-term">雙方意願的平衡</span></td>
+            </tr>
+            <tr>
+              <td><strong>朋輩觀點與自己不同</strong></td>
+              <td>了解自我特點，<span class="key-term">不盲目追隨他人</span></td>
+            </tr>
+            <tr>
+              <td><strong>學業成績未達標</strong></td>
+              <td>熟悉各種升學要求，做好準備</td>
+            </tr>
+            <tr>
+              <td><strong>就業、經濟、社會環境變化</strong></td>
+              <td>持續提升能力，<span class="key-term">靈活應對轉變</span></td>
+            </tr>
+            <tr>
+              <td><strong>外在誘惑（如電腦遊戲）</strong></td>
+              <td>遠離誘惑，轉移注意力</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📝 探究活動與實踐：自我潛能發掘</h3>
+      <p>透過填寫自我特質卡片，了解自己的性格、學業成就、能力專長和興趣嗜好，進而探索適合的職業方向：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>內容示例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>性格特質</strong></td>
+              <td>好奇、負責任、外向、內向等</td>
+            </tr>
+            <tr>
+              <td><strong>學業成就</strong></td>
+              <td>喜歡且成績優秀的科目</td>
+            </tr>
+            <tr>
+              <td><strong>能力專長</strong></td>
+              <td>分析問題、領導、創意發揮、溝通技巧等</td>
+            </tr>
+            <tr>
+              <td><strong>興趣嗜好</strong></td>
+              <td>設計、閱讀、運動、社交等</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>實務操作（撰寫招聘廣告）：</strong>小組合作，模擬僱主角色，根據職業需求撰寫招聘廣告，明確列出工作內容、學歷與技能要求，增進對職業的理解與認識。</p>
+
+      <h3>📊 圓形圖分析技巧</h3>
+      <p>圓形圖顯示各項數據所佔比例，研讀時應注意：</p>
+      <ul class="clean-list">
+        <li><span class="key-term">標題</span>，確定主題與背景</li>
+        <li>各扇形標示的 <span class="key-term">項目及百分比</span></li>
+        <li><span class="key-term">最大與最小佔比</span> 的意義</li>
+      </ul>
+      <div class="case-box">
+        <h3>示例：青少年對發展理想職業的信心分布</h3>
+        <ul class="clean-list" style="margin-bottom: 0;">
+          <li>信心偏高：<strong>45%</strong></li>
+          <li>信心中等：<strong>46%</strong></li>
+          <li>信心偏低：<strong>9%</strong></li>
+        </ul>
+      </div>
+
+      <h3>📌 生涯規劃的實務建議</h3>
+      <ul class="ability-list">
+        <li class="ability-item">
+          <strong>深入了解個人特質</strong>
+          將性格、能力、興趣與志向結合，選擇最合適的學業及職業路徑。
+        </li>
+        <li class="ability-item">
+          <strong>掌握就業趨勢與升學機會</strong>
+          不斷更新對行業需求與教育資源的認識。
+        </li>
+        <li class="ability-item">
+          <strong>訂立具體且可行的目標</strong>
+          以 SMART 原則指導，確保目標明確且有執行力。
+        </li>
+        <li class="ability-item">
+          <strong>預設應變方案</strong>
+          面對環境與個人變動時能靈活調整。
+        </li>
+        <li class="ability-item">
+          <strong>積極參與多元活動</strong>
+          如義工、學會、制服團隊等，培養多方面技能與素養。
+        </li>
+      </ul>
+
+      <blockquote>
+        <p>生涯規劃的各個環節緊密相扣，能幫助個人發揮潛能，適應環境變化，最終實現自我價值並對社會作出貢獻。</p>
+      </blockquote>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
+
+  <footer>
+    <p>第1.1冊 重點2（2.5）｜生涯規劃 溫習網頁</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    if (localStorage.getItem("notes-theme") === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️ 淺色";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("notes-theme", "light");
+        themeBtn.textContent = "🌙 深色";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("notes-theme", "dark");
+        themeBtn.textContent = "☀️ 淺色";
+      }
+    });
+
+    // Interactive Study Mode (Hide/Reveal Key Terms)
+    const studyModeBtn = document.getElementById("studyModeBtn");
+    const keyTerms = document.querySelectorAll(".key-term");
+
+    studyModeBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("study-mode");
+      studyModeBtn.classList.toggle("active", active);
+      studyModeBtn.textContent = active ? "👁️ 顯示全部" : "👀 遮蓋溫習";
+
+      if (!active) {
+        keyTerms.forEach(term => term.classList.remove("revealed"));
+      }
+    });
+
+    keyTerms.forEach(term => {
+      term.addEventListener("click", () => {
+        if (document.body.classList.contains("study-mode")) {
+          term.classList.toggle("revealed");
+        }
+      });
+    });
+
+    // Reading Progress Bar & Back-to-Top Button
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+
+      if (scrollTop > 300) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
