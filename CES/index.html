@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CES 考試一｜溫習目錄</title>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f4;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #dfe3e8;
+      --primary: #4b5563;
+      --primary-soft: #e5e7eb;
+      --primary-text: #374151;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #242830;
+      --text: #e4e7eb;
+      --muted: #9aa5b1;
+      --border: #2f3540;
+      --primary: #9ca3af;
+      --primary-soft: #2b303a;
+      --primary-text: #d1d5db;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Main */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      flex: 1;
+    }
+
+    /* Hero Banner (Low-key Grey) */
+    .hero {
+      background: linear-gradient(135deg, #4b5563, #374151);
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #272c35, #1f232b);
+      border: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+      line-height: 1.3;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      opacity: 0.86;
+    }
+
+    /* Section Group Title */
+    .group-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+      margin: 1.5rem 0 0.85rem;
+      padding-left: 0.25rem;
+    }
+
+    .group-title:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Topic Button Grid */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .topic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+      background-color: var(--surface-alt);
+    }
+
+    .topic-btn:active {
+      transform: translateY(0);
+    }
+
+    .topic-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .topic-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .topic-arrow {
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .topic-btn:hover .topic-arrow {
+      transform: translateX(4px);
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 1.5rem 1rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.5rem 1.3rem;
+      }
+      .topic-btn {
+        padding: 1.1rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">📘 CES 考試一｜溫習目錄</a>
+      <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="hero-badge">公民、經濟與社會科 (CES)</span>
+      <h1>考試一溫習筆記目錄</h1>
+      <p>點擊下方各單元按鈕進入詳細溫習筆記。</p>
+    </div>
+
+    <!-- 第 1.1 冊 -->
+    <div class="group-title">第 1.1 冊</div>
+    <div class="topic-grid">
+      <!-- 請把 href 改成你 GitHub 上對應的實際 HTML 檔名 -->
+      <a class="topic-btn" href="第1.1冊-重點1_自我概念、提升自尊和確立自信.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.1冊・重點1</span>
+          <span class="topic-title">自我概念、提升自尊和確立自信</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+
+      <a class="topic-btn" href="第1.1冊-重點2_2.2_情緒管理.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.1冊・重點2（2.2）</span>
+          <span class="topic-title">情緒管理</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+
+      <a class="topic-btn" href="第1.1冊-重點2_2.3_時間管理.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.1冊・重點2（2.3）</span>
+          <span class="topic-title">時間管理</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+
+      <a class="topic-btn" href="第1.1冊-重點2_2.4_媒體和資訊素養.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.1冊・重點2（2.4）</span>
+          <span class="topic-title">媒體和資訊素養</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+
+      <a class="topic-btn" href="第1.1冊-重點2_2.5_生涯規劃.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.1冊・重點2（2.5）</span>
+          <span class="topic-title">生涯規劃</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- 第 1.2 冊 -->
+    <div class="group-title">第 1.2 冊</div>
+    <div class="topic-grid">
+      <a class="topic-btn" href="第1.2冊-重點1_家庭.html">
+        <div class="topic-info">
+          <span class="topic-tag">第1.2冊・重點1</span>
+          <span class="topic-title">家庭</span>
+        </div>
+        <span class="topic-arrow">→</span>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>CES 考試一｜溫習網頁目錄</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle (Synced with sub-pages via localStorage)
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    if (localStorage.getItem("notes-theme") === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️ 淺色";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("notes-theme", "light");
+        themeBtn.textContent = "🌙 深色";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("notes-theme", "dark");
+        themeBtn.textContent = "☀️ 淺色";
+      }
+    });
+  </script>
+</body>
+</html>
