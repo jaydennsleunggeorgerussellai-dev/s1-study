@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2 重點1 與家人保持和諧關係｜溫習筆記</title>
+  <script>
+    if (sessionStorage.getItem("ces_exam1_unlocked") !== "true") {
+      window.location.replace("CES-exam1_index.html");
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f4;
+      --text: #1f2933;
+      --muted: #616e7c;
+      --border: #dfe3e8;
+      --primary: #4b5563;
+      --primary-soft: #e5e7eb;
+      --primary-text: #374151;
+      --accent-green: #4b6358;
+      --accent-red: #7f4f4f;
+      --accent-amber: #78674b;
+      --highlight-bg: #e5e7eb;
+      --highlight-text: #1f2933;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #242830;
+      --text: #e4e7eb;
+      --muted: #9aa5b1;
+      --border: #2f3540;
+      --primary: #9ca3af;
+      --primary-soft: #2b303a;
+      --primary-text: #d1d5db;
+      --accent-green: #8da89b;
+      --accent-red: #b58989;
+      --accent-amber: #b3a184;
+      --highlight-bg: #323842;
+      --highlight-text: #f3f4f6;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: #6b7280;
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+      color: var(--text);
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+    }
+
+    .btn.active {
+      background-color: #4b5563;
+      border-color: #4b5563;
+      color: #ffffff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    /* Hero Banner (Low-key Grey) */
+    .hero {
+      background: linear-gradient(135deg, #4b5563, #374151);
+      color: #f9fafb;
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, #272c35, #1f232b);
+      border: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      line-height: 1.3;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero p {
+      font-size: 0.94rem;
+      opacity: 0.88;
+      max-width: 680px;
+    }
+
+    /* Study Mode Tip */
+    .study-tip {
+      display: none;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.study-mode .study-tip {
+      display: block;
+    }
+
+    /* Section Cards */
+    section.topic-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      line-height: 1.35;
+    }
+
+    .page-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      background-color: var(--primary-soft);
+      color: var(--primary-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      margin: 1.65rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    p + p {
+      margin-top: 0.65rem;
+    }
+
+    /* Images */
+    .note-figure {
+      margin: 1.25rem 0;
+      text-align: center;
+    }
+
+    .note-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .note-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-alt);
+    }
+
+    .table-thumb {
+      width: 68px;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* Blockquote / Callout */
+    blockquote {
+      background-color: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      padding: 0.95rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0 1.35rem;
+      color: var(--text);
+    }
+
+    blockquote p + p {
+      margin-top: 0.4rem;
+    }
+
+    /* Key Terms (Subtle Highlight + Interactive Study Mode) */
+    .key-term {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.06rem 0.38rem;
+      border-radius: 4px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    body.study-mode .key-term {
+      color: transparent;
+      background-color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    body.study-mode .key-term:hover {
+      opacity: 0.85;
+    }
+
+    body.study-mode .key-term.revealed {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.94rem;
+    }
+
+    thead {
+      background-color: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .center-cell {
+      text-align: center;
+      width: 90px;
+    }
+
+    /* Lists */
+    .ability-list {
+      list-style: none;
+      display: grid;
+      gap: 0.8rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .ability-item {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+    }
+
+    .ability-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--text);
+    }
+
+    .ability-item ul {
+      padding-left: 1.2rem;
+      margin-top: 0.35rem;
+    }
+
+    .ability-item li + li {
+      margin-top: 0.25rem;
+    }
+
+    .clean-list {
+      padding-left: 1.25rem;
+      margin: 0.6rem 0 1.1rem;
+    }
+
+    .clean-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background-color: #4b5563;
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 1rem 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 640px) {
+      section.topic-card {
+        padding: 1.25rem;
+      }
+      .hero {
+        padding: 1.5rem 1.3rem;
+      }
+      .nav-links {
+        width: 100%;
+        order: 3;
+      }
+    }
+
+    /* Print Styling */
+    @media print {
+      header, .back-to-top, .progress-bar, .study-tip {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      section.topic-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="CES-exam1_index.html" class="brand">← 返回目錄</a>
+      <ul class="nav-links">
+        <li><a href="#sec-infographics">🖼️ 資訊圖表</a></li>
+        <li><a href="#sec-11">1.1 家庭重要性</a></li>
+        <li><a href="#sec-12">1.2 家庭衝突</a></li>
+        <li><a href="#sec-13">1.3 家庭凝聚力</a></li>
+      </ul>
+      <div class="controls">
+        <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
+        <button class="btn" id="themeBtn" aria-label="切換深淺色模式">🌙 深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <span class="hero-badge">溫習筆記｜第 1.2 冊 重點 1</span>
+      <h1>與家人保持和諧關係</h1>
+      <p>涵蓋家庭的類型與功能、家庭衝突成因與處理態度、衝突管理技巧、家庭凝聚力及正向溝通五常法。</p>
+    </div>
+
+    <div class="study-tip">
+      💡 <strong>溫習模式已開啟：</strong>所有重點關鍵詞已遮蓋，點擊灰色色塊即可單獨顯示答案；再次點擊右上角「👁️ 顯示全部」可還原。
+    </div>
+
+    <!-- Infographics Gallery -->
+    <section class="topic-card" id="sec-infographics">
+      <div class="section-header">
+        <h2>🖼️ 資訊圖表 (Infographics)</h2>
+        <span class="page-tag">重點總覽</span>
+      </div>
+
+      <!-- 請把你的資訊圖表放進 GitHub 的 images/ 資料夾，並把下方檔名改成你的實際檔名 -->
+      <figure class="note-figure">
+        <img class="note-image" src="images/unit1.2-1_infographic.jpg" alt="第1.2冊重點1資訊圖表" loading="lazy" />
+        <figcaption>第1.2冊 重點1 資訊圖表</figcaption>
+      </figure>
+    </section>
+
+    <!-- 1.1 家庭的重要性 -->
+    <section class="topic-card" id="sec-11">
+      <div class="section-header">
+        <h2>🏠 1.1 家庭的重要性</h2>
+        <span class="page-tag">定義・類型・功能</span>
+      </div>
+
+      <blockquote>
+        <p><strong>家庭</strong>是由 <span class="key-term">兩個</span> 或以上基於 <span class="key-term">血緣</span>、<span class="key-term">婚姻</span> 或 <span class="key-term">收養</span> 關係組成的 <span class="key-term">生活(在一起)群體</span>，群體內成員彼此被視為 <span class="key-term">家庭成員</span>。</p>
+      </blockquote>
+
+      <h3>1.1.1 家庭的類型</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>圖片</th>
+              <th>家庭類型</th>
+              <th>定義與組成</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img class="table-thumb" src="images/84fe049c1fc5a7f46eddd4ba14e6a40a60f702d5c9922b9d46aa44e91c743c18.png" alt="核心家庭" loading="lazy" /></td>
+              <td><strong>核心家庭</strong></td>
+              <td>父母與其 <span class="key-term">未婚子女</span> 組成的家庭</td>
+            </tr>
+            <tr>
+              <td><img class="table-thumb" src="images/5e1391fc188956fae0ddc6ef922a6b5c805dbc112b4d9283610c4f33d4f096c1.png" alt="延伸家庭" loading="lazy" /></td>
+              <td><strong>延伸家庭</strong></td>
+              <td>由 <span class="key-term">兩代或以上</span> 成員組成，包含祖父母、父母、子女等</td>
+            </tr>
+            <tr>
+              <td><img class="table-thumb" src="images/0511063ccc2d32720a360d3e067ce1038bee9102a759e96356bd75bf5547b4be.png" alt="單親家庭" loading="lazy" /></td>
+              <td><strong>單親家庭</strong></td>
+              <td>只有 <span class="key-term">一位家長</span> 與子女同住</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>1.1.2 家庭的主要功能</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>功能</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>經濟功能</strong></td>
+              <td>提供 <span class="key-term">衣、食、住、行</span> 等基本生活需求</td>
+            </tr>
+            <tr>
+              <td><strong>教育功能</strong></td>
+              <td>父母傳授 <span class="key-term">知識、生活技能及價值觀</span> 給下一代</td>
+            </tr>
+            <tr>
+              <td><strong>繁衍功能</strong></td>
+              <td>生育下一代以 <span class="key-term">延續家庭血脈</span></td>
+            </tr>
+            <tr>
+              <td><strong>情感支援功能</strong></td>
+              <td>家人互相支持與關懷，提供 <span class="key-term">歸屬感及安全感</span></td>
+            </tr>
+            <tr>
+              <td><strong>社會教化功能</strong></td>
+              <td>指導子女了解 <span class="key-term">社會規範</span>，幫助其逐漸達成社會期望</td>
+            </tr>
+            <tr>
+              <td><strong>賦予身份及地位</strong></td>
+              <td>子女的身份背景來源於父母，如姓名、國籍、種族、社會階層等</td>
+            </tr>
+            <tr>
+              <td><strong>保護功能</strong></td>
+              <td>家人互相照顧，長輩協調及調解，避免傷害，維持家庭穩定</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🌱 1.1.3 家庭對個人成長的重要性</h3>
+      <ul class="ability-list">
+        <li class="ability-item">
+          <strong>提供安穩成長環境</strong>
+          家庭提供穩定的物質條件，保護成員免受經濟不穩定、暴力或疾病威脅，帶來 <span class="key-term">安全感</span>。
+        </li>
+        <li class="ability-item">
+          <strong>滿足心靈需要</strong>
+          獲得接納、尊重、欣賞和關懷，提升 <span class="key-term">自尊和自信</span>，幫助面對挫折。
+        </li>
+        <li class="ability-item">
+          <strong>給予成長指引</strong>
+          父母作為 <span class="key-term">重要他人（significant other）</span>，以其言行影響子女人格發展、行為態度和價值取向。
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1.2 家庭衝突的成因與類型 -->
+    <section class="topic-card" id="sec-12">
+      <div class="section-header">
+        <h2>⚡ 1.2 家庭衝突的成因與類型</h2>
+        <span class="page-tag">成因・態度・技巧</span>
+      </div>
+
+      <blockquote>
+        <p><strong>家庭衝突</strong>指家庭成員因持有 <span class="key-term">不同或相反立場</span> 而產生的對峙狀態。</p>
+      </blockquote>
+
+      <h3>青少年與家人衝突的常見方面與原因</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>資料</th>
+              <th>衝突方面</th>
+              <th>導致衝突的原因說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>衣著打扮</strong></td>
+              <td><span class="key-term">行為標準差異</span>，姊姊與妹妹對合適服裝認知不同</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>生涯規劃</strong></td>
+              <td>哥哥認為網絡紅人不切實際，弟弟則認為收入可觀，<span class="key-term">價值觀差異</span> 帶來衝突</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>學業方面</strong></td>
+              <td>父親不體諒兒子學習困難，只責罵；兒子覺得父親不關心</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>家庭規矩</strong></td>
+              <td>母親擔心女兒安全，要求回家時間，女兒希望獨立自主，<span class="key-term">對相處期望不同</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>常見衝突的根本原因</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>原因</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>缺乏良好溝通</strong></td>
+              <td>家庭成員間未坦誠表達意願和需求，缺少分享感受，關係疏離，易因小事起衝突</td>
+            </tr>
+            <tr>
+              <td><strong>價值觀出現分歧</strong></td>
+              <td>父母人生經驗豐富，青少年經驗尚淺，對事物看法不同，導致觀念不合</td>
+            </tr>
+            <tr>
+              <td><strong>行為標準有差異</strong></td>
+              <td>年齡與成長背景不同，對何謂合適行為有不同標準</td>
+            </tr>
+            <tr>
+              <td><strong>對相處方式期望不同</strong></td>
+              <td>父母期望子女尊重和服從，青少年渴望獨立和平等對待，若被限制易挑戰權威</td>
+            </tr>
+            <tr>
+              <td><strong>情緒管理失當</strong></td>
+              <td>衝突時未能控制情緒，容易惡言相向或發脾氣，激化矛盾</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🛠️ 處理家庭衝突的方法與態度（五種態度及結果比較）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>處理態度</th>
+              <th>說明</th>
+              <th>結果</th>
+              <th>例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>競爭</strong></td>
+              <td>堅持己見，不顧他人感受，力爭勝利</td>
+              <td><span class="key-term">我贏你輸</span></td>
+              <td>哥哥急用洗手間，不理弟弟需求，先佔用洗手間</td>
+            </tr>
+            <tr>
+              <td><strong>合作</strong></td>
+              <td>共同尋找滿足雙方需求的解決方法</td>
+              <td><span class="key-term">雙贏</span></td>
+              <td>媽媽與女兒協商到商場分別吃各自喜歡的食物</td>
+            </tr>
+            <tr>
+              <td><strong>妥協</strong></td>
+              <td>部分讓步，部分堅持，達成折衷方案</td>
+              <td><span class="key-term">有贏有輸</span></td>
+              <td>姐姐因功課忙下午帶弟弟參加他喜歡的活動</td>
+            </tr>
+            <tr>
+              <td><strong>迴避</strong></td>
+              <td>拒絕面對問題，不採取行動</td>
+              <td><span class="key-term">雙輸</span></td>
+              <td>兒子忘買日用品被罵後戴耳機躲進房間</td>
+            </tr>
+            <tr>
+              <td><strong>讓步</strong></td>
+              <td>不堅持己見，服從對方</td>
+              <td><span class="key-term">我輸你贏</span></td>
+              <td>兒子放棄看足球比賽，順從媽媽一起看電視劇</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <blockquote>
+        <p><strong>妥善處理衝突</strong>能避免關係破裂，並將危機轉化為感情增進的契機。</p>
+      </blockquote>
+
+      <h3>💡 衝突管理技巧</h3>
+      <ul class="ability-list">
+        <li class="ability-item">
+          <strong>情緒管理</strong>
+          深呼吸、喝水、暫時離開現場，避免暴力或人身攻擊。
+        </li>
+        <li class="ability-item">
+          <strong>設身處地</strong>
+          理解對方行為動機，尊重並體諒對方。
+        </li>
+        <li class="ability-item">
+          <strong>有效溝通</strong>
+          <ul>
+            <li>及早澄清誤會，化解積怨</li>
+            <li>具體、正面表達困擾之處</li>
+            <li>用心傾聽，不打斷對方</li>
+            <li>尋求共識或邀請第三方協助縮小分歧</li>
+            <li>主動道歉，學會原諒</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 1.3 提升家庭凝聚力 -->
+    <section class="topic-card" id="sec-13">
+      <div class="section-header">
+        <h2>🤝 1.3 提升家庭凝聚力</h2>
+        <span class="page-tag">核心價值・責任・五常法</span>
+      </div>
+
+      <blockquote>
+        <p><strong>家庭凝聚力</strong>指家庭成員間的 <span class="key-term">緊密聯繫與歸屬感</span>，凝聚力強的家庭關係和諧愉快。</p>
+      </blockquote>
+
+      <h3>凝聚力強弱的表現對比</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>凝聚力狀態</th>
+              <th>家庭氣氛與行為特徵</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>凝聚力強</strong></td>
+              <td>家人願意分擔責任，互相扶持，有責任感、愛與關懷、溝通和諧</td>
+            </tr>
+            <tr>
+              <td><strong>凝聚力弱</strong></td>
+              <td>家庭成員冷漠疏離，缺乏互動與支持</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>家庭核心價值</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>價值</th>
+              <th>解釋</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>責任與尊重</strong></td>
+              <td>了解並履行各自家庭角色與責任</td>
+            </tr>
+            <tr>
+              <td><strong>愛與關懷</strong></td>
+              <td>關心和支持彼此</td>
+            </tr>
+            <tr>
+              <td><strong>溝通和諧</strong></td>
+              <td>正向且有效的雙向交流</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>👨‍👩‍👧‍👦 青少年在家庭中的責任</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>責任類型</th>
+              <th>具體行動舉例</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>提供情感支援</strong></td>
+              <td>關注家人情感、陪伴聊天、尊敬長輩</td>
+            </tr>
+            <tr>
+              <td><strong>分擔家庭工作</strong></td>
+              <td>協助家務、照顧弟妹、自己照顧好以減輕父母負擔</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>自我檢視問卷（示例）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>事項</th>
+              <th class="center-cell">有</th>
+              <th class="center-cell">沒有</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>協助料理家務（如洗碗、曬衣服）</td>
+              <td class="center-cell"></td>
+              <td class="center-cell">✓</td>
+            </tr>
+            <tr>
+              <td>收拾自己的房間</td>
+              <td class="center-cell">✓</td>
+              <td class="center-cell"></td>
+            </tr>
+            <tr>
+              <td>自覺做功課和溫習</td>
+              <td class="center-cell">✓</td>
+              <td class="center-cell"></td>
+            </tr>
+            <tr>
+              <td>遵從父母教導、尊重意見</td>
+              <td class="center-cell"></td>
+              <td class="center-cell">✓</td>
+            </tr>
+            <tr>
+              <td>主動關心父母</td>
+              <td class="center-cell">✓</td>
+              <td class="center-cell"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>🌈 與家人相處的態度與溝通方式</h3>
+      <p><strong>應保持的態度：</strong></p>
+      <ul class="clean-list">
+        <li><span class="key-term">關愛、支持、欣賞、分享</span></li>
+        <li><span class="key-term">體諒、包容、感恩</span></li>
+      </ul>
+
+      <h3>正向溝通五常法</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>常法</th>
+              <th>說明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>常讚美</strong></td>
+              <td>用言語與行動讚美及感謝家人的付出</td>
+            </tr>
+            <tr>
+              <td><strong>常細味</strong></td>
+              <td>把握並享受與家人共處的時光</td>
+            </tr>
+            <tr>
+              <td><strong>常喜樂</strong></td>
+              <td>分享生活中的快樂，減少抱怨與責備</td>
+            </tr>
+            <tr>
+              <td><strong>常投入</strong></td>
+              <td>專注且積極回應家人，珍惜相處時光</td>
+            </tr>
+            <tr>
+              <td><strong>常聆聽</strong></td>
+              <td>用心聆聽家人的分享，關注其感受與需要，給予支持與鼓勵</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>📌 家庭關係的動態平衡</h3>
+      <blockquote>
+        <p>家庭內各成員的角色與責任相互交織，通過有效的溝通與衝突管理，家庭凝聚力得以維持與提升。青少年的成長階段伴隨著自我意識的覺醒與獨立需求，若能在尊重與理解中建立互信，能促成和諧且支持性的家庭環境，為成員提供穩定的情感支持和成長指引。</p>
+      </blockquote>
+    </section>
+  </main>
+
+  <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
+
+  <footer>
+    <p>第1.2冊 重點1｜與家人保持和諧關係 溫習網頁</p>
+  </footer>
+
+  <script>
+    // Dark / Light Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const root = document.documentElement;
+
+    if (localStorage.getItem("notes-theme") === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeBtn.textContent = "☀️ 淺色";
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        root.removeAttribute("data-theme");
+        localStorage.setItem("notes-theme", "light");
+        themeBtn.textContent = "🌙 深色";
+      } else {
+        root.setAttribute("data-theme", "dark");
+        localStorage.setItem("notes-theme", "dark");
+        themeBtn.textContent = "☀️ 淺色";
+      }
+    });
+
+    // Interactive Study Mode (Hide/Reveal Key Terms)
+    const studyModeBtn = document.getElementById("studyModeBtn");
+    const keyTerms = document.querySelectorAll(".key-term");
+
+    studyModeBtn.addEventListener("click", () => {
+      const active = document.body.classList.toggle("study-mode");
+      studyModeBtn.classList.toggle("active", active);
+      studyModeBtn.textContent = active ? "👁️ 顯示全部" : "👀 遮蓋溫習";
+
+      if (!active) {
+        keyTerms.forEach(term => term.classList.remove("revealed"));
+      }
+    });
+
+    keyTerms.forEach(term => {
+      term.addEventListener("click", () => {
+        if (document.body.classList.contains("study-mode")) {
+          term.classList.toggle("revealed");
+        }
+      });
+    });
+
+    // Reading Progress Bar & Back-to-Top Button
+    const progressBar = document.getElementById("progressBar");
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + "%";
+
+      if (scrollTop > 300) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
