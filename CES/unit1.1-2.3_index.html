@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2.3 媒體與資訊素養的角色與挑戰｜溫習筆記</title>
+  <script>
+    if (sessionStorage.getItem("ces_exam1_unlocked") !== "true") {
+      window.location.replace("CES-exam1_index.html");
+    }
+  </script>
   <style>
     :root {
       --bg: #f5f6f7;
@@ -267,6 +272,12 @@
       text-align: center;
     }
 
+    .note-figure figcaption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
     .note-image {
       display: block;
       max-width: 100%;
@@ -449,108 +460,6 @@
       color: var(--text);
     }
 
-    /* Self-Notes & Infographic Upload Section */
-    .upload-zone {
-      border: 1.5px dashed var(--border);
-      background-color: var(--surface-alt);
-      border-radius: 10px;
-      padding: 1.25rem;
-      text-align: center;
-      margin-bottom: 1.25rem;
-      transition: border-color 0.2s;
-    }
-
-    .upload-zone:hover {
-      border-color: var(--primary);
-    }
-
-    .upload-zone p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 0.75rem;
-    }
-
-    .upload-input {
-      display: none;
-    }
-
-    .uploaded-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .uploaded-card {
-      background-color: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .uploaded-card img {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .uploaded-card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .uploaded-card-footer span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .btn-small {
-      padding: 0.2rem 0.5rem;
-      font-size: 0.78rem;
-    }
-
-    .notes-textarea {
-      width: 100%;
-      min-height: 160px;
-      padding: 0.9rem 1rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-alt);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.94rem;
-      line-height: 1.65;
-      resize: vertical;
-      margin-bottom: 0.75rem;
-    }
-
-    .notes-textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .notes-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-    }
-
-    .notes-status {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
     /* Back to Top */
     .back-to-top {
       position: fixed;
@@ -604,7 +513,7 @@
 
     /* Print Styling */
     @media print {
-      header, .back-to-top, .progress-bar, .study-tip, .upload-zone, .notes-actions, .btn-small {
+      header, .back-to-top, .progress-bar, .study-tip {
         display: none !important;
       }
       body {
@@ -624,13 +533,13 @@
 
   <header>
     <div class="nav-container">
-      <a href="#" class="brand">📘 第1.1冊・重點2（2.3）</a>
+      <a href="CES-exam1_index.html" class="brand">← 返回目錄</a>
       <ul class="nav-links">
+        <li><a href="#sec-infographics">🖼️ 資訊圖表</a></li>
         <li><a href="#sec-231">2.3.1 概述</a></li>
         <li><a href="#sec-232">2.3.2 角色功能</a></li>
         <li><a href="#sec-233">2.3.3 效益與危機</a></li>
         <li><a href="#sec-234">2.3.4 素養與法例</a></li>
-        <li><a href="#sec-self-notes">📝 補充筆記／圖表</a></li>
       </ul>
       <div class="controls">
         <button class="btn" id="studyModeBtn" title="遮蓋重點詞語作自我測驗">👀 遮蓋溫習</button>
@@ -651,6 +560,25 @@
       💡 <strong>溫習模式已開啟：</strong>所有重點關鍵詞已遮蓋，點擊灰色色塊即可單獨顯示答案；再次點擊右上角「👁️ 顯示全部」可還原。
     </div>
 
+    <!-- Infographics Gallery (Moved to Top, from GitHub images/ folder) -->
+    <section class="topic-card" id="sec-infographics">
+      <div class="section-header">
+        <h2>🖼️ 資訊圖表 (Infographics)</h2>
+        <span class="page-tag">重點總覽</span>
+      </div>
+
+      <!-- 請把你的資訊圖表放進 GitHub 的 images/ 資料夾，並把下方檔名改成你的實際檔名 -->
+      <figure class="note-figure">
+        <img class="note-image" src="images/infographic-1.png" alt="資訊圖表 1" loading="lazy" />
+        <figcaption>資訊圖表 1</figcaption>
+      </figure>
+
+      <figure class="note-figure">
+        <img class="note-image" src="images/infographic-2.png" alt="資訊圖表 2" loading="lazy" />
+        <figcaption>資訊圖表 2</figcaption>
+      </figure>
+    </section>
+
     <!-- 2.3.1 -->
     <section class="topic-card" id="sec-231">
       <div class="section-header">
@@ -659,7 +587,7 @@
       </div>
 
       <figure class="note-figure">
-        <img class="note-image" src="images/wave-info.jpg" alt="wave-info" loading="lazy" />
+        <img class="note-image" src="image/72ed8e824f0214904f8f824f15f4df7af1569d17887f7f98e42fc840f4d39875.jpg" alt="wave-info" loading="lazy" />
       </figure>
 
       <blockquote>
@@ -707,7 +635,7 @@
       </div>
 
       <figure class="note-figure">
-        <img class="note-image" src="images/image1.jpg" alt="媒體類型與特性圖示" loading="lazy" />
+        <img class="note-image" src="image/4c93d0b6786696f297e79ef04a832165965857fb46cb57fea602a84e7a3fa960.png" alt="媒體類型與特性圖示" loading="lazy" />
       </figure>
 
       <h3>📜 媒體的歷史發展</h3>
@@ -1056,36 +984,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Self-Notes & Infographics Upload Section -->
-    <section class="topic-card" id="sec-self-notes">
-      <div class="section-header">
-        <h2>📝 補充筆記／資訊圖表</h2>
-        <span class="page-tag">個人溫習區</span>
-      </div>
-
-      <h3>🖼️ 上載資訊圖表 (Infographics)</h3>
-      <div class="upload-zone">
-        <p>選擇本機圖片（PNG / JPG / WebP）以加入溫習圖表，系統會自動儲存在此瀏覽器。</p>
-        <label for="infographicInput" class="btn">＋ 選擇圖片上載</label>
-        <input type="file" id="infographicInput" class="upload-input" accept="image/*" multiple />
-      </div>
-      <div class="uploaded-gallery" id="uploadedGallery"></div>
-
-      <h3>✍️ 個人溫習筆記 (Self-Notes)</h3>
-      <textarea
-        id="selfNotesArea"
-        class="notes-textarea"
-        placeholder="在此輸入你的課堂補充、易錯題目或考試重點（會自動儲存在此瀏覽器）..."
-      ></textarea>
-      <div class="notes-actions">
-        <span class="notes-status" id="notesStatus">尚未修改</span>
-        <div class="controls">
-          <button class="btn" id="exportNotesBtn">⬇️ 匯出 .txt</button>
-          <button class="btn" id="clearNotesBtn">🗑️ 清空筆記</button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <button class="back-to-top" id="backToTop" aria-label="返回頂部">↑</button>
@@ -1137,106 +1035,6 @@
           term.classList.toggle("revealed");
         }
       });
-    });
-
-    // Self-Notes (Auto-save to localStorage + Export)
-    const selfNotesArea = document.getElementById("selfNotesArea");
-    const notesStatus = document.getElementById("notesStatus");
-    const exportNotesBtn = document.getElementById("exportNotesBtn");
-    const clearNotesBtn = document.getElementById("clearNotesBtn");
-    const NOTES_KEY = "media_literacy_self_notes_v1";
-
-    const savedNotes = localStorage.getItem(NOTES_KEY);
-    if (savedNotes) {
-      selfNotesArea.value = savedNotes;
-      notesStatus.textContent = "已載入上次儲存的筆記";
-    }
-
-    selfNotesArea.addEventListener("input", () => {
-      localStorage.setItem(NOTES_KEY, selfNotesArea.value);
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit" });
-      notesStatus.textContent = `已自動儲存 (${timeStr})`;
-    });
-
-    exportNotesBtn.addEventListener("click", () => {
-      const text = selfNotesArea.value.trim();
-      if (!text) {
-        alert("目前沒有筆記內容可匯出。");
-        return;
-      }
-      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "2.3_媒體與資訊素養_個人筆記.txt";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    clearNotesBtn.addEventListener("click", () => {
-      if (confirm("確定要清空所有個人筆記嗎？")) {
-        selfNotesArea.value = "";
-        localStorage.removeItem(NOTES_KEY);
-        notesStatus.textContent = "已清空筆記";
-      }
-    });
-
-    // Infographic Upload & Local Gallery
-    const infographicInput = document.getElementById("infographicInput");
-    const uploadedGallery = document.getElementById("uploadedGallery");
-    const IMAGES_KEY = "media_literacy_infographics_v1";
-
-    let savedImages = [];
-    try {
-      savedImages = JSON.parse(localStorage.getItem(IMAGES_KEY)) || [];
-    } catch {
-      savedImages = [];
-    }
-
-    function renderGallery() {
-      uploadedGallery.innerHTML = "";
-      savedImages.forEach((item, index) => {
-        const card = document.createElement("div");
-        card.className = "uploaded-card";
-        card.innerHTML = `
-          <img src="${item.dataUrl}" alt="${item.name}" />
-          <div class="uploaded-card-footer">
-            <span title="${item.name}">${item.name}</span>
-            <button class="btn btn-small" data-index="${index}">刪除</button>
-          </div>
-        `;
-        uploadedGallery.appendChild(card);
-      });
-
-      uploadedGallery.querySelectorAll("button[data-index]").forEach(btn => {
-        btn.addEventListener("click", (e) => {
-          const idx = Number(e.target.getAttribute("data-index"));
-          savedImages.splice(idx, 1);
-          localStorage.setItem(IMAGES_KEY, JSON.stringify(savedImages));
-          renderGallery();
-        });
-      });
-    }
-
-    renderGallery();
-
-    infographicInput.addEventListener("change", (e) => {
-      const files = Array.from(e.target.files);
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          savedImages.push({ name: file.name, dataUrl: reader.result });
-          try {
-            localStorage.setItem(IMAGES_KEY, JSON.stringify(savedImages));
-          } catch {
-            alert("圖片檔案過大，瀏覽器儲存空間不足，此次僅作即時預覽。");
-          }
-          renderGallery();
-        };
-        reader.readAsDataURL(file);
-      });
-      infographicInput.value = "";
     });
 
     // Reading Progress Bar & Back-to-Top Button
